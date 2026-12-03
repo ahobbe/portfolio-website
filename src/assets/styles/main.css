@@ -85,9 +85,9 @@
   .icon svg {
     fill: var(--text-color);
 
-    /* #hobbs-ball-seams {
+    #hobbs-ball-seams {
       fill: var(--accent-color);
-    } */
+    }
   }
 
   /* Stupid link fix */
