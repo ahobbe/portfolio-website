@@ -1,0 +1,123 @@
+/* RESETS */
+	* {
+		/* Remove default margin and padding */
+		margin: 0;
+		padding: 0;
+
+		/* Logical box sizing */
+		box-sizing: border-box;
+	}
+
+/* VARIABLES */
+	:root {
+		/* Dark mode by default */
+		--background-color: #111;
+		--text-color: antiquewhite;
+
+		--line-width: 0.1875rem;
+	}
+
+	/* Light mode */
+	:root[data-dark-mode=false] {
+		--background-color: antiquewhite;
+		--text-color: black;
+	}
+
+/* MAIN */
+	html {
+		/* Basic styles */
+		font-family: "Geist", Arial, Helvetica, sans-serif;
+
+		background-color: var(--background-color);
+		color: var(--text-color);
+
+		/* Everything horizontally centered */
+		width: 100%;
+		height: 100%;
+
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	/* Even spacing between elements */
+	.main {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+
+		max-width: 600px;
+		margin: 0 1rem;
+	}
+
+	/* Extra room for rounded edges */
+	.main > * {
+		padding: 0 0.125rem;
+	}
+
+	/* Remove weird bottom space */
+	.icon {
+    display: inline-flex;
+  }
+
+	.icon svg {
+		fill: var(--text-color);
+	}
+
+/* TEXT */
+	.big-text {
+		font-size: min(1.75rem, 4vw);
+		font-weight: 700;
+
+		text-transform: uppercase;
+	}
+
+	.top-text {
+		margin-bottom: 0.25rem;
+		margin-left: 1rem;
+	}
+
+	.top-text,
+	.bottom-text {
+		font-weight: 300;
+		font-size: min(0.75rem, 2.75vw);
+
+		text-transform: uppercase;
+	}
+
+/* LINKS */
+	a,
+	a:hover,
+	a:focus,
+	a:visited {
+		color: var(--text-color);
+		text-decoration: none;
+	}
+
+	a:hover,
+	a:focus {
+		color: var(--accent-color);
+		text-decoration: underline;
+	}
+
+/* LINES */
+	/* Horizontal lines framing all content */
+	.main:before,
+	.main:after {
+		content: "";
+		display: block;
+
+		width: 100%;
+		height: var(--line-width);
+
+		background-color: var(--accent-color);
+
+		border-radius: var(--line-width);
+	}
+
+	.vertical-divider {
+		display: block;
+		width: var(--line-width);
+		background-color: var(--text-color);
+		border-radius: var(--line-width);
+	}
