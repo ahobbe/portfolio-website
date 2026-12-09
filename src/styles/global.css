@@ -23,6 +23,14 @@
 		--text-color: black;
 	}
 
+	/* Non JS light mode */
+	@media (prefers-color-scheme: light) {
+		:root {
+			--background-color: antiquewhite;
+			--text-color: black;
+		}
+	}
+
 /* MAIN */
 	html {
 		/* Basic styles */

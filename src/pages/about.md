@@ -1,6 +1,6 @@
 ---
 layout: ../layouts/ArticleLayout.astro
-title: About Me
+pageTitle: About Me
 ---
 I have played baseball since I could walk, starting in local leagues where I was usually the only girl in the entire league. While in high school, I discovered the existence of girls-only baseball opportunities, and was selected by Major League Baseball and USA Baseball to participate in several of their U.S. Women's National Team development events (Breakthrough Series, Elite Development Invitational). I also competed in Baseball For All tournaments across the country.
 

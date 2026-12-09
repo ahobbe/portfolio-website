@@ -12,11 +12,9 @@ const {frontmatter = {}} = Astro.props;
 const siteTitle = Astro.props.siteTitle ?? frontmatter.siteTitle ?? SITE.title;
 const title = Astro.props.title ?? frontmatter.title ?? siteTitle;
 
-const topText = "Interested in technology & player development";
-
 const me = {
-	"firstName": SITE.firstName ?? "Anna",
-	"lastName": SITE.lastName ?? "Hobbs"
+	"firstName": SITE.firstName ?? "First",
+	"lastName": SITE.lastName ?? "Last"
 };
 ---
 <style>
@@ -71,6 +69,6 @@ const me = {
 		</h1>
 	</header>
 	<main slot="content">
-		<Overview></Overview>
+		<Overview {...Astro.props}></Overview>
 	</main>
 </BaseLayout>

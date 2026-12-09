@@ -1,5 +1,9 @@
 ---
 layout: ../../layouts/ArticleLayout.astro
-title: Projects
+pageTitle: Projects
+
+footerTextLink:
+  text: "About Me"
+  url: "/about"
 ---
 Will this do what I think?

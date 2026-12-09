@@ -1,5 +1,7 @@
 ---
 // Imports
+import fs from "node:fs";
+
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import {Font} from "astro:assets";
@@ -9,16 +11,17 @@ import "../styles/global.css";
 // Site defaults
 import {SITE} from "../consts";
 
-// Customizable settings
+// Default overrides
 const {frontmatter = {}} = Astro.props;
 
 // Defaults
-const siteTitle = Astro.props.siteTitle ?? frontmatter.siteTitle ?? SITE.title;
+const siteTitle = Astro.props.siteTitle ?? frontmatter.siteTitle ?? SITE.title ?? "Website";
 const pageTitle = Astro.props.pageTitle ?? frontmatter.pageTitle ?? "Home";
 const title = Astro.props.title ?? frontmatter.title ?? `${pageTitle} | ${siteTitle}`;
-const pageDescription = Astro.props.description ?? frontmatter.description ?? SITE.description;
-const accentColor = Astro.props.accentColor ?? frontmatter.accentColor ?? SITE.accentColor;
+const pageDescription = Astro.props.description ?? frontmatter.description ?? SITE.description ?? "This is a website.";
+const accentColor = Astro.props.accentColor ?? frontmatter.accentColor ?? SITE.accentColor ?? "hotpink";
 
+const hasFavicon = fs.existsSync("public/favicon.svg");
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -29,7 +32,7 @@ const accentColor = Astro.props.accentColor ?? frontmatter.accentColor ?? SITE.a
 	<meta name="author" content="Anna Hobbs">
 	<meta name="description" content={pageDescription}>
 
-	<link rel="icon" type="image/svg+xml" href="favicon.svg">
+	{hasFavicon && <link rel="icon" type="image/svg+xml" href="favicon.svg">}
 
 	<Font cssVariable="--font-geist"/>
 
@@ -40,6 +43,7 @@ const accentColor = Astro.props.accentColor ?? frontmatter.accentColor ?? SITE.a
 	</style>
 
 	<script is:inline>
+		// Prevents load flash
 		const savedThemePreference = localStorage.getItem("dark-mode");
 		const prefersDarkMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
 		document.documentElement.setAttribute("data-dark-mode", savedThemePreference !== null ? savedThemePreference : prefersDarkMode);

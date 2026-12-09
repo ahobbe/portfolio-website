@@ -1,8 +1,12 @@
 // @ts-check
 import {defineConfig, fontProviders} from "astro/config";
-	
+import {SITE} from "./src/consts";
+
 // https://astro.build/config
 export default defineConfig({
+	site: SITE.url,
+	base: SITE.base,
+
 	fonts: [{
 		provider: fontProviders.local(),
 		name: "Geist",
