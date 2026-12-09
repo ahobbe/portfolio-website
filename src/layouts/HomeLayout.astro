@@ -34,6 +34,8 @@ const me = {
 		}
 
 		h1 {
+			display: flex;
+			flex-direction: column;
 			margin: 0.125rem 0;
 
 			font-size: clamp(3.25rem, 1rem + 14.5vw, 6rem);
@@ -41,6 +43,13 @@ const me = {
 			line-height: 0.8;
 
 			text-transform: uppercase;
+		}
+
+		h1 a { /* Fix linking random dead space */
+			display: block;
+			width: fit-content;
+			line-height: 0.8;
+			overflow: clip; 
 		}
 
 		h1 a:hover,
@@ -56,7 +65,10 @@ const me = {
 </style>
 <BaseLayout {...Astro.props} title={title}>
 	<header slot="header">
-		<h1><a href="/about" title="Click my name to read about me">{me.firstName}<br>{me.lastName}</a></h1>
+		<h1>
+			<a href="/about" title="Click my name to read about me">{me.firstName}</a><br>
+			<a href="/about" title="Click my name to read about me">{me.lastName}</a>
+		</h1>
 	</header>
 	<main slot="content">
 		<Overview></Overview>

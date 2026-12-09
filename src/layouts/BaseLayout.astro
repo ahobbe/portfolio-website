@@ -4,7 +4,6 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import {Font} from "astro:assets";
 
-import favicon from "../assets/images/favicon.svg";
 import "../styles/global.css";
 
 // Site defaults
@@ -30,7 +29,7 @@ const accentColor = Astro.props.accentColor ?? frontmatter.accentColor ?? SITE.a
 	<meta name="author" content="Anna Hobbs">
 	<meta name="description" content={pageDescription}>
 
-	<link rel="icon" type="image/svg+xml" href={favicon.src}>
+	<link rel="icon" type="image/svg+xml" href="favicon.svg">
 
 	<Font cssVariable="--font-geist"/>
 
