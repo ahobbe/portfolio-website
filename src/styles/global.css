@@ -26,6 +26,7 @@
 /* MAIN */
 	html {
 		/* Basic styles */
+		font-size: 125%;
 		font-family: "Geist", Arial, Helvetica, sans-serif;
 
 		background-color: var(--background-color);
@@ -40,14 +41,27 @@
 		align-items: center;
 	}
 
+	body {
+		padding: 1rem 0;
+	}
+
 	/* Even spacing between elements */
 	.main {
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
 
-		max-width: 600px;
 		margin: 0 1rem;
+	}
+
+	.main,
+	header:has(.top-text) {
+		width: min(90vw, 29rem);
+		margin-inline: auto;
+	}
+
+	header:has(.top-text) {
+		margin-bottom: 0.25rem;
 	}
 
 	/* Extra room for rounded edges */
@@ -57,8 +71,8 @@
 
 	/* Remove weird bottom space */
 	.icon {
-    display: inline-flex;
-  }
+		display: inline-flex;
+	}
 
 	.icon svg {
 		fill: var(--text-color);
@@ -66,21 +80,19 @@
 
 /* TEXT */
 	.big-text {
-		font-size: min(1.75rem, 4vw);
+		font-size: clamp(0.6875rem, 0.2rem + 2.4vw, 1.375rem);
 		font-weight: 700;
 
 		text-transform: uppercase;
 	}
 
-	.top-text {
-		margin-bottom: 0.25rem;
-		margin-left: 1rem;
-	}
-
 	.top-text,
 	.bottom-text {
+		display: block;
+
 		font-weight: 300;
-		font-size: min(0.75rem, 2.75vw);
+		font-size: clamp(0.625rem, 0.5rem + 0.6vw, 0.75rem);
+		line-height: 1;
 
 		text-transform: uppercase;
 	}

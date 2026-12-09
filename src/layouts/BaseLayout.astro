@@ -1,4 +1,5 @@
 ---
+// Imports
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import {Font} from "astro:assets";
@@ -6,38 +7,52 @@ import {Font} from "astro:assets";
 import favicon from "../assets/images/favicon.svg";
 import "../styles/global.css";
 
-const pageTitle = "Anna Hobbs";
-const pageDescription = "Anna Hobbs's baseball portfolio website.";
+// Site defaults
+import {SITE} from "../consts";
 
-const accentColor = "#FF5500";
+// Customizable settings
+const {frontmatter = {}} = Astro.props;
 
-const topText = "Interested in technology & player development";
+// Defaults
+const siteTitle = Astro.props.siteTitle ?? frontmatter.siteTitle ?? SITE.title;
+const pageTitle = Astro.props.pageTitle ?? frontmatter.pageTitle ?? "Home";
+const title = Astro.props.title ?? frontmatter.title ?? `${pageTitle} | ${siteTitle}`;
+const pageDescription = Astro.props.description ?? frontmatter.description ?? SITE.description;
+const accentColor = Astro.props.accentColor ?? frontmatter.accentColor ?? SITE.accentColor;
+
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{pageTitle}</title>
-  <meta name="author" content="Anna Hobbs">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{title}</title>
+	<meta name="author" content="Anna Hobbs">
 	<meta name="description" content={pageDescription}>
 
-  <link rel="icon" type="image/svg+xml" href={favicon.src}>
+	<link rel="icon" type="image/svg+xml" href={favicon.src}>
 
-  <Font cssVariable="--font-geist"/>
+	<Font cssVariable="--font-geist"/>
 
-  <style define:vars={{accentColor}}>
-    :root {
-      --accent-color: var(--accentColor);
-    }
-  </style>
+	<style define:vars={{accentColor}}>
+		:root {
+			--accent-color: var(--accentColor);
+		}
+	</style>
+
+	<script is:inline>
+		const savedThemePreference = localStorage.getItem("dark-mode");
+		const prefersDarkMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
+		document.documentElement.setAttribute("data-dark-mode", savedThemePreference !== null ? savedThemePreference : prefersDarkMode);
+	</script>
 </head>
 <body>
-  <p class="top-text">{topText}</p>
-  <div class="main">
-    <slot name="header"/>
-    <slot name="content"/>
-    <Footer/>
-  </div>
+	<Header {...Astro.props}/>
+	<div class="main">
+		<slot name="header"/>
+		<slot name="content"/>
+		<Footer {...Astro.props}/>
+	</div>
+	<script src="../scripts/dark-mode.js"></script>
 </body>
 </html>

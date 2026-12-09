@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+import "../styles/article.css";
+
+// .md Overrides
+const {frontmatter = {}} = Astro.props;
+---
+<BaseLayout {...Astro.props}>
+	<article slot="content">
+		<header>
+			<h1>{frontmatter.title}</h1>
+		</header>
+		<main>
+		<slot/>
+		</main>
+	</article>
+</BaseLayout>

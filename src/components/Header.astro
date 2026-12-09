@@ -1,1 +1,87 @@
-<header>so no head</header>
+---
+// Site defaults
+import {SITE} from "../consts";
+
+// Customizable settings
+const {frontmatter = {}} = Astro.props;
+
+const siteTitle = Astro.props.siteTitle ?? frontmatter.siteTitle ?? SITE.title;
+const customTopText = Astro.props.topText ?? frontmatter.topText;
+
+// Build folder links from the current URL path (e.g. "/blogs/my-post" -> ["blogs"])
+const pagePath = Astro.url.pathname.split("/").filter(Boolean);
+const folders = pagePath.slice(0, -1);
+
+const folderLinks = folders.map((segment, index) => ({
+	linkText: decodeURIComponent(segment).replace(/-/g, " "),
+	href: "/" + folders.slice(0, index + 1).join("/"),
+}));
+---
+<style>
+	header {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		padding: 0 0.0625rem;
+	}
+
+	/* Theme switcher */
+	#dark-mode-toggle {
+		:hover,
+		:focus {
+			background-color: var(--interaction-background-color);
+			border-radius: 100%;
+		}
+
+		label {
+			display: block;
+			width: clamp(0.625rem, 0.5rem + 0.6vw, 0.75rem);
+			height: clamp(0.625rem, 0.5rem + 0.6vw, 0.75rem);
+		}
+
+		:global(svg) {
+			display: block;
+			width: 100%;
+			height: 100%;
+			cursor: pointer;
+			fill: var(--text-color);
+		}
+
+		:global(svg:hover) {
+			fill: var(--accent-color);
+		}
+	}
+
+	/* Hide original checkbox */
+	#dark-mode-toggle-checkbox {
+		position: absolute;
+		left: -10000px;
+		top: auto;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+</style>
+<header>
+	<span class="top-text">
+		{customTopText ? (
+			customTopText
+		) : (
+			<>
+				<a href="/">{siteTitle}</a>
+				{folderLinks.map((folderLink) => (
+					<>
+						{" / "}
+						<a href={folderLink.href}>{folderLink.linkText}</a>
+					</>
+				))}
+			</>
+		)}
+	</span>
+	<div id="dark-mode-toggle" title="Toggle light/dark mode">
+		<input type="checkbox" name="dark-mode-toggle-checkbox" id="dark-mode-toggle-checkbox" checked>
+		<label for="dark-mode-toggle-checkbox">
+			<svg xmlns="http://www.w3.org/2000/svg" class="icon" style="vertical-align: middle;overflow: hidden;" version="1.1" viewBox="0 0 1024 1024"><path d="M494.506667 68.992a32 32 0 0 1-2.005334 35.669333 334.634667 334.634667 0 0 0-67.626666 202.666667c0 183.210667 144.554667 330.24 321.152 330.24 48.682667 0 94.762667-11.093333 136.106666-30.976a32 32 0 0 1 43.818667 40.106667c-61.866667 164.138667-217.6 281.301333-400.64 281.301333-237.866667 0-429.312-197.546667-429.312-439.509333 0-220.16 158.421333-403.456 366.208-434.773334a32 32 0 0 1 32.256 15.274667z m-95.445334 66.986667C259.882667 188.714667 160 326.272 160 488.533333c0 208.170667 164.309333 375.509333 365.312 375.509334 128.64 0 242.176-68.437333 307.328-172.373334a377.856 377.856 0 0 1-86.613333 9.984c-213.461333 0-385.152-177.28-385.152-394.24 0-61.354667 13.696-119.509333 38.186666-171.392z"/></svg>
+		</label>
+	</div>
+</header>

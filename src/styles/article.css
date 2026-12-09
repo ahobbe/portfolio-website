@@ -1,0 +1,18 @@
+article {
+  max-width: 69ch;
+}
+
+h1 {
+  text-transform: lowercase;
+}
+
+p {
+  margin: 1rem 0;
+
+  font-size: 1.0625rem;
+  line-height: 1.25;
+}
+
+p:first-of-type {
+  margin-top: 0;
+}
