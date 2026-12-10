@@ -26,9 +26,10 @@ export const SITE = {
 	// Home page
 	firstName: "Anna",
 	lastName: "Hobbs",
+
 	icon: HomePageIcon,
 
 	descriptionLine1: "Building data-driven",
-	descriptionLine2: "baseball tools, reports,",
-	descriptionLine3: "and systems."
+	descriptionLine2: `baseball <a href="/projects/tags/tools">tools</a>, <a href="/projects/tags/reports">reports</a>,`,
+	descriptionLine3: `and <a href="/projects/tags/systems">systems</a>.`
 };

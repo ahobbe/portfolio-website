@@ -85,7 +85,7 @@ All of the above defaults can be overridden on an individual page by setting a n
 ### Individual pages
 Standalone pages (like an About page) can be added as `.md` files in the `src/pages/` folder (or in subfolders inside `src/pages/`). The frontmatter (between `---` and `---`) can be used to customize the page, and everything below that is just Markdown (technically [GitHub Flavored Markdown](https://docs.astro.build/en/guides/markdown-content/)).
 
-> [!NOTE]  
+> [!NOTE]
 > To use custom HTML, create `.astro` page files instead of `.md` ones. (You can mix `.astro` and `.md` files, the site does not have to consist of just one or the other.)
 
 #### Frontmatter

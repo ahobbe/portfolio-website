@@ -45,6 +45,20 @@ export async function getStaticPaths() {
 				}
 			}
 
+			// Unused tags (that have a {tag name}.md file)
+			for (const entry of allEntries) {
+				const [entrySection, subFolder, tagSlug] = entry.id.split("/");
+				if (entrySection === section && subFolder === "tags" && tagSlug) {
+					if (!tagMap.has(tagSlug)) {
+						tagMap.set(tagSlug, {
+							label: entry.data.title ?? tagSlug,
+							slug: tagSlug,
+							count: 0,
+						});
+					}
+				}
+			}
+
 			const tagList = Array.from(tagMap.values()).sort((a, b) =>
 				a.label.localeCompare(b.label)
 			);

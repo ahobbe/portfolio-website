@@ -32,26 +32,43 @@ export async function getStaticPaths() {
 		);
 	});
 
-	const sections = [...new Set(contentEntries.map((entry) => entry.id.split("/")[0]))];
+	const sections = [
+		...new Set(allEntries.map((entry) => entry.id.split("/")[0]).filter(Boolean)),
+	];
 
 	return sections.flatMap((section) => {
 		const sectionEntries = contentEntries.filter((entry) =>
 			entry.id.startsWith(`${section}/`)
 		);
 
-		const uniqueCategories = [
-			...new Set(
-				sectionEntries
-					.map((entry) => entry.data.category)
-					.filter((category): category is string => typeof category === "string" && category.length > 0)
-			),
-		];
+		const categoryMap = new Map<string, string>();
 
-		return uniqueCategories.map((category) => {
-			const categorySlug = slugify(category);
+		for (const entry of sectionEntries) {
+			const category = entry.data.category;
+			if (typeof category === "string" && category.trim().length > 0) {
+				const slug = slugify(category);
+				if (!categoryMap.has(slug)) {
+					categoryMap.set(slug, category);
+				}
+			}
+		}
+
+		// Unused categories (that have a {category name}.md file)
+		for (const entry of allEntries) {
+			const [entrySection, subFolder, categorySlug] = entry.id.split("/");
+			if (entrySection === section && subFolder === "categories" && categorySlug) {
+				if (!categoryMap.has(categorySlug)) {
+					categoryMap.set(categorySlug, entry.data.title ?? categorySlug);
+				}
+			}
+		}
+
+		return Array.from(categoryMap.entries()).map(([categorySlug, category]) => {
 			const matchingEntries = sortEntries(
 				sectionEntries.filter(
-					(entry) => entry.data.category === category
+					(entry) =>
+						typeof entry.data.category === "string" &&
+						slugify(entry.data.category) === categorySlug
 				)
 			);
 

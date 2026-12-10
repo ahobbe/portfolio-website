@@ -16,6 +16,8 @@ const me = {
 	"firstName": SITE.firstName ?? "First",
 	"lastName": SITE.lastName ?? "Last"
 };
+const nameLink = Astro.props.nameLink ?? frontmatter.nameLink ?? SITE.nameLink ?? "/about";
+const nameTitle = Astro.props.nameTitle ?? frontmatter.nameTitle ?? SITE.nameTitle ?? "Click my name to read about me";
 ---
 <style>
 	/* BASICS */
@@ -64,8 +66,8 @@ const me = {
 <BaseLayout {...Astro.props} title={title}>
 	<header slot="header">
 		<h1>
-			<a href="/about" title="Click my name to read about me">{me.firstName}</a><br>
-			<a href="/about" title="Click my name to read about me">{me.lastName}</a>
+			<a href={nameLink} title={nameTitle}>{me.firstName}</a><br>
+			<a href={nameLink} title={nameTitle}>{me.lastName}</a>
 		</h1>
 	</header>
 	<main slot="content">

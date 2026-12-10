@@ -45,6 +45,20 @@ export async function getStaticPaths() {
 				}
 			}
 
+			// Unused categories (that have a {category name}.md file)
+			for (const entry of allEntries) {
+				const [entrySection, subFolder, categorySlug] = entry.id.split("/");
+				if (entrySection === section && subFolder === "categories" && categorySlug) {
+					if (!categoryMap.has(categorySlug)) {
+						categoryMap.set(categorySlug, {
+							label: entry.data.title ?? categorySlug,
+							slug: categorySlug,
+							count: 0,
+						});
+					}
+				}
+			}
+
 			const categoryList = Array.from(categoryMap.values()).sort((a, b) =>
 				a.label.localeCompare(b.label)
 			);

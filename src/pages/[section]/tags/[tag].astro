@@ -21,7 +21,7 @@ export async function getStaticPaths() {
 		});
 	}
 
-	// Exclude root files, folder index.md files, and {tag name}.md files
+// Exclude root files, folder index.md files, and {tag name}.md files
 	const contentEntries = allEntries.filter((entry) => {
 		const [section, ...slugParts] = entry.id.split("/");
 		return (
@@ -32,26 +32,43 @@ export async function getStaticPaths() {
 		);
 	});
 
-	const sections = [...new Set(contentEntries.map((entry) => entry.id.split("/")[0]))];
+	const sections = [
+		...new Set(allEntries.map((entry) => entry.id.split("/")[0]).filter(Boolean)),
+	];
 
 	return sections.flatMap((section) => {
 		const sectionEntries = contentEntries.filter((entry) =>
 			entry.id.startsWith(`${section}/`)
 		);
 
-		const uniqueTags = [
-			...new Set(
-				sectionEntries.flatMap((entry) =>
-					Array.isArray(entry.data.tags) ? entry.data.tags : []
-				)
-			),
-		];
+		const tagMap = new Map<string, string>();
 
-		return uniqueTags.map((tag) => {
-			const tagSlug = slugify(tag);
+		for (const entry of sectionEntries) {
+			const entryTags = Array.isArray(entry.data.tags) ? entry.data.tags : [];
+			for (const tag of entryTags) {
+				const slug = slugify(tag);
+				if (!tagMap.has(slug)) {
+					tagMap.set(slug, tag);
+				}
+			}
+		}
+
+		// Unused tags (that have a {tag name}.md file)
+		for (const entry of allEntries) {
+			const [entrySection, subFolder, tagSlug] = entry.id.split("/");
+			if (entrySection === section && subFolder === "tags" && tagSlug) {
+				if (!tagMap.has(tagSlug)) {
+					tagMap.set(tagSlug, entry.data.title ?? tagSlug);
+				}
+			}
+		}
+
+		return Array.from(tagMap.entries()).map(([tagSlug, tag]) => {
 			const matchingEntries = sortEntries(
 				sectionEntries.filter(
-					(entry) => Array.isArray(entry.data.tags) && entry.data.tags.includes(tag)
+					(entry) =>
+						Array.isArray(entry.data.tags) &&
+						entry.data.tags.some((t: string) => slugify(t) === tagSlug)
 				)
 			);
 

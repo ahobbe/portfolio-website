@@ -39,6 +39,11 @@ const descriptionLine3 = Astro.props.description3 ?? frontmatter.description3 ??
 	:global(#hobbs-ball-seams) {
 		fill: var(--accent-color);
 	}
+
+	:global(#overview a:hover),
+	:global(#overview a:focus) {
+		text-decoration: none;
+	}
 </style>
 <section id="overview">
 	<div class="icon">
@@ -46,8 +51,8 @@ const descriptionLine3 = Astro.props.description3 ?? frontmatter.description3 ??
 	</div>
 	<div class="vertical-divider"></div>
 	<p class="big-text">
-		{descriptionLine1}<br>
-		{descriptionLine2}<br>
-		{descriptionLine3}
+		<Fragment set:html={descriptionLine1}/><br>
+		<Fragment set:html={descriptionLine2}/><br>
+		<Fragment set:html={descriptionLine3}/>
 	</p>
 </section>

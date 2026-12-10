@@ -37,3 +37,8 @@ ul,
 ol {
 	margin-bottom: 1rem;
 }
+
+.astro-code {
+	padding: 1rem;
+	margin-bottom: 1rem;
+}
