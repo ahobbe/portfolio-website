@@ -1,0 +1,83 @@
+---
+import {getCollection, render} from "astro:content";
+import FolderLayout from "../../../layouts/FolderLayout.astro";
+
+export async function getStaticPaths() {
+	function slugify(text: string): string {
+		return text.toLowerCase().trim().replace(/\s+/g, "-");
+	}
+
+	const allEntries = await getCollection("content", ({data}) => !data.draft);
+
+	const sections = [
+		...new Set(allEntries.map((entry) => entry.id.split("/")[0]).filter(Boolean)),
+	];
+
+	return sections
+		.map((section) => {
+			// Entries - excluding index.md and {tag name}.md files
+			const sectionEntries = allEntries.filter((entry) => {
+				const [entrySection, ...slugParts] = entry.id.split("/");
+				return (
+					entrySection === section &&
+					slugParts.length > 0 &&
+					slugParts[0] !== "tags" &&
+					slugParts[0] !== "categories"
+				);
+			});
+
+			// tags/index.md
+			const indexEntry = allEntries.find((entry) => entry.id === `${section}/tags`);
+
+			// Tag counts
+			const tagMap = new Map<string, {label: string; slug: string; count: number}>();
+
+			for (const entry of sectionEntries) {
+				const entryTags = Array.isArray(entry.data.tags) ? entry.data.tags : [];
+				for (const tag of entryTags) {
+					const slug = slugify(tag);
+					const existing = tagMap.get(slug);
+					if (existing) {
+						existing.count += 1;
+					} else {
+						tagMap.set(slug, {label: tag, slug, count: 1});
+					}
+				}
+			}
+
+			const tagList = Array.from(tagMap.values()).sort((a, b) =>
+				a.label.localeCompare(b.label)
+			);
+
+			if (tagList.length === 0 && !indexEntry) return null;
+
+			const pageTitle = indexEntry?.data?.pageTitle ?? indexEntry?.data?.title ?? "Tags";
+
+			return {
+				params: {section},
+				props: {section, pageTitle, tagList, indexEntry},
+			};
+		})
+		.filter((item): item is NonNullable<typeof item> => item !== null);
+}
+
+const {section, pageTitle, tagList, indexEntry} = Astro.props;
+const renderedIndex = indexEntry ? await render(indexEntry) : null;
+const IndexContent = renderedIndex?.Content;
+---
+<FolderLayout
+	frontmatter={indexEntry?.data ?? {}}
+	pageTitle={pageTitle}
+	section={section}
+	entries={[]}
+>
+	{IndexContent && <IndexContent/>}
+
+	<ul>
+		{tagList.map((tag) => (
+			<li class="tag">
+				<a href={`/${section}/tags/${tag.slug}`}>{tag.label} ({tag.count})</a>
+			</li>
+		))}
+	</ul>
+</FolderLayout>

@@ -1,25 +1,39 @@
 article {
-  max-width: 69ch;
+	max-width: 69ch;
 }
 
 h1,
 h2 {
-  text-transform: lowercase;
+	text-transform: lowercase;
 }
 
 h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
+	font-size: 1.25rem;
+	font-weight: 600;
 }
 
 p {
-  margin-bottom: 1rem;
+	margin-bottom: 1rem;
 
-  font-weight: 300;
-  line-height: 1.5;
+	font-weight: 300;
+	line-height: 1.5;
+}
+
+p strong {
+	font-weight: 700;
+}
+
+p:has(+ ul),
+p:has(+ ol) { /* Before list */
+	margin-bottom: 0;
 }
 
 article a,
 article a:visited {
-  color: var(--accent-color);
+	color: var(--accent-color);
+}
+
+ul,
+ol {
+	margin-bottom: 1rem;
 }

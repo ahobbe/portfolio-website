@@ -1,0 +1,83 @@
+---
+import {getCollection, render} from "astro:content";
+import FolderLayout from "../../../layouts/FolderLayout.astro";
+
+export async function getStaticPaths() {
+	function slugify(text: string): string {
+		return text.toLowerCase().trim().replace(/\s+/g, "-");
+	}
+
+	const allEntries = await getCollection("content", ({data}) => !data.draft);
+
+	const sections = [
+		...new Set(allEntries.map((entry) => entry.id.split("/")[0]).filter(Boolean)),
+	];
+
+	return sections
+		.map((section) => {
+			// Entries - excluding index.md and {category name}.md files
+			const sectionEntries = allEntries.filter((entry) => {
+				const [entrySection, ...slugParts] = entry.id.split("/");
+				return (
+					entrySection === section &&
+					slugParts.length > 0 &&
+					slugParts[0] !== "tags" &&
+					slugParts[0] !== "categories"
+				);
+			});
+
+			// categories/index.md
+			const indexEntry = allEntries.find((entry) => entry.id === `${section}/categories`);
+
+			// Category counts
+			const categoryMap = new Map<string, {label: string; slug: string; count: number}>();
+
+			for (const entry of sectionEntries) {
+				const category = entry.data.category;
+				if (typeof category === "string" && category.trim().length > 0) {
+					const slug = slugify(category);
+					const existing = categoryMap.get(slug);
+					if (existing) {
+						existing.count += 1;
+					} else {
+						categoryMap.set(slug, {label: category, slug, count: 1});
+					}
+				}
+			}
+
+			const categoryList = Array.from(categoryMap.values()).sort((a, b) =>
+				a.label.localeCompare(b.label)
+			);
+
+			if (categoryList.length === 0 && !indexEntry) return null;
+
+			const pageTitle = indexEntry?.data?.pageTitle ?? indexEntry?.data?.title ?? "Categories";
+
+			return {
+				params: {section},
+				props: {section, pageTitle, categoryList, indexEntry},
+			};
+		})
+		.filter((item): item is NonNullable<typeof item> => item !== null);
+}
+
+const {section, pageTitle, categoryList, indexEntry} = Astro.props;
+const renderedIndex = indexEntry ? await render(indexEntry) : null;
+const IndexContent = renderedIndex?.Content;
+---
+<FolderLayout
+	frontmatter={indexEntry?.data ?? {}}
+	pageTitle={pageTitle}
+	section={section}
+	entries={[]}
+>
+	{IndexContent && <IndexContent/>}
+
+	<ul>
+		{categoryList.map((category) => (
+			<li class="category">
+				<a href={`/${section}/categories/${category.slug}`}>{category.label} ({category.count})</a>
+			</li>
+		))}
+	</ul>
+</FolderLayout>

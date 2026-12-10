@@ -48,14 +48,14 @@ export async function getStaticPaths() {
 		];
 
 		return uniqueTags.map((tag) => {
-      const tagSlug = slugify(tag);
+			const tagSlug = slugify(tag);
 			const matchingEntries = sortEntries(
 				sectionEntries.filter(
 					(entry) => Array.isArray(entry.data.tags) && entry.data.tags.includes(tag)
 				)
 			);
 
-      // Tag .md file
+			// Tag .md file
 			const tagEntry = allEntries.find(
 				(entry) => entry.id === `${section}/tags/${tagSlug}`
 			);
@@ -76,7 +76,7 @@ const tagData = tagEntry?.data ?? {};
 const pageTitle = tagData.pageTitle ?? tagData.title ?? tag;
 ---
 <FolderLayout
-  frontmatter={tagData}
+	frontmatter={tagData}
 	pageTitle={pageTitle}
 	section={section}
 	entries={entries}

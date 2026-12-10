@@ -42,6 +42,9 @@ export async function getStaticPaths() {
 		// Skip ungrouped (no folder)
 		if (!section) continue;
 
+		// Skip category/tag files
+		if (slugParts[0] === "tags" || slugParts[0] === "categories") continue;
+
 		const group = groupedEntries.get(section) ?? {entries: []};
 
 		
@@ -98,12 +101,12 @@ const renderedIndex = indexEntry ? await render(indexEntry) : null;
 const IndexContent = renderedIndex?.Content;
 ---
 <FolderLayout
-  frontmatter={indexEntry?.data ?? {}}
-  pageTitle={sectionPageTitle}
-  section={section}
-  entries={entries}
-  categories={categories}
-  tags={tags}
+	frontmatter={indexEntry?.data ?? {}}
+	pageTitle={sectionPageTitle}
+	section={section}
+	entries={entries}
+	categories={categories}
+	tags={tags}
 >
-  {IndexContent && <IndexContent/>}
+	{IndexContent && <IndexContent/>}
 </FolderLayout>

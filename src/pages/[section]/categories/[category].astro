@@ -1,0 +1,85 @@
+---
+import {getCollection, render} from "astro:content";
+import FolderLayout from "../../../layouts/FolderLayout.astro";
+
+export async function getStaticPaths() {
+	function slugify(text: string): string {
+		return text.toLowerCase().trim().replace(/\s+/g, "-");
+	}
+
+	const allEntries = await getCollection("content", ({data}) => !data.draft); // minus drafts
+
+	function sortEntries(entries: typeof allEntries) {
+		return entries.sort((a, b) => {
+			const orderA = Number(a.data.order);
+			const orderB = Number(b.data.order);
+
+			const valueA = Number.isFinite(orderA) ? orderA : -Infinity;
+			const valueB = Number.isFinite(orderB) ? orderB : -Infinity;
+
+			return valueB - valueA;
+		});
+	}
+
+	// Exclude root files, folder index.md files, and {category name}.md files
+	const contentEntries = allEntries.filter((entry) => {
+		const [section, ...slugParts] = entry.id.split("/");
+		return (
+			Boolean(section) &&
+			slugParts.length > 0 &&
+			slugParts[0] !== "tags" &&
+			slugParts[0] !== "categories"
+		);
+	});
+
+	const sections = [...new Set(contentEntries.map((entry) => entry.id.split("/")[0]))];
+
+	return sections.flatMap((section) => {
+		const sectionEntries = contentEntries.filter((entry) =>
+			entry.id.startsWith(`${section}/`)
+		);
+
+		const uniqueCategories = [
+			...new Set(
+				sectionEntries
+					.map((entry) => entry.data.category)
+					.filter((category): category is string => typeof category === "string" && category.length > 0)
+			),
+		];
+
+		return uniqueCategories.map((category) => {
+			const categorySlug = slugify(category);
+			const matchingEntries = sortEntries(
+				sectionEntries.filter(
+					(entry) => entry.data.category === category
+				)
+			);
+
+			// Category .md file
+			const categoryEntry = allEntries.find(
+				(entry) => entry.id === `${section}/categories/${categorySlug}`
+			);
+
+			return {
+				params: {section, category: categorySlug},
+				props: {section, category, entries: matchingEntries, categoryEntry},
+			};
+		});
+	});
+}
+
+const {section, category, entries, categoryEntry} = Astro.props;
+
+const renderedCategory = categoryEntry ? await render(categoryEntry) : null;
+const CategoryContent = renderedCategory?.Content;
+const categoryData = categoryEntry?.data ?? {};
+const pageTitle = categoryData.pageTitle ?? categoryData.title ?? category;
+---
+<FolderLayout
+	frontmatter={categoryData}
+	pageTitle={pageTitle}
+	section={section}
+	entries={entries}
+>
+	{CategoryContent && <CategoryContent/>}
+</FolderLayout>
