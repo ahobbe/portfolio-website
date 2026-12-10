@@ -13,6 +13,7 @@
 		/* Dark mode by default */
 		--background-color: #111;
 		--text-color: antiquewhite;
+		--text-hover-color: #E3D5C3;
 
 		--line-width: 0.1875rem;
 	}
@@ -20,14 +21,16 @@
 	/* Light mode */
 	:root[data-dark-mode=false] {
 		--background-color: antiquewhite;
-		--text-color: black;
+		--text-color: #111;
+		--text-hover-color: #444;
 	}
 
 	/* Non JS light mode */
 	@media (prefers-color-scheme: light) {
 		:root {
-			--background-color: antiquewhite;
-			--text-color: black;
+			--background-color: rgb(250, 235, 215);
+			--text-color: #111;
+			--text-hover-color: #444;
 		}
 	}
 

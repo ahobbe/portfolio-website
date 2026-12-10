@@ -1,4 +1,4 @@
-// Uncomment line 2 after adding your own icon
+// Uncomment lines 2 and 29 after adding your own icon
 // import HomePageIcon from "./images/icon.svg";
 
 export const SITE = {
@@ -26,7 +26,7 @@ export const SITE = {
 	// Home page
 	firstName: "First line of header text shown on home page",
 	lastName: "Second line of header text shown on home page",
-	icon: HomePageIcon,
+	// icon: HomePageIcon,
 
 	descriptionLine1: "First line of main text",
 	descriptionLine2: "Second line of main text",

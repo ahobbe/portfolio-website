@@ -1,0 +1,85 @@
+---
+import {getCollection, render} from "astro:content";
+import FolderLayout from "../../../layouts/FolderLayout.astro";
+
+export async function getStaticPaths() {
+	function slugify(text: string): string {
+		return text.toLowerCase().trim().replace(/\s+/g, "-");
+	}
+
+	const allEntries = await getCollection("content", ({data}) => !data.draft); // minus drafts
+
+	function sortEntries(entries: typeof allEntries) {
+		return entries.sort((a, b) => {
+			const orderA = Number(a.data.order);
+			const orderB = Number(b.data.order);
+
+			const valueA = Number.isFinite(orderA) ? orderA : -Infinity;
+			const valueB = Number.isFinite(orderB) ? orderB : -Infinity;
+
+			return valueB - valueA;
+		});
+	}
+
+	// Exclude root files, folder index.md files, and {tag name}.md files
+	const contentEntries = allEntries.filter((entry) => {
+		const [section, ...slugParts] = entry.id.split("/");
+		return (
+			Boolean(section) &&
+			slugParts.length > 0 &&
+			slugParts[0] !== "tags" &&
+			slugParts[0] !== "categories"
+		);
+	});
+
+	const sections = [...new Set(contentEntries.map((entry) => entry.id.split("/")[0]))];
+
+	return sections.flatMap((section) => {
+		const sectionEntries = contentEntries.filter((entry) =>
+			entry.id.startsWith(`${section}/`)
+		);
+
+		const uniqueTags = [
+			...new Set(
+				sectionEntries.flatMap((entry) =>
+					Array.isArray(entry.data.tags) ? entry.data.tags : []
+				)
+			),
+		];
+
+		return uniqueTags.map((tag) => {
+      const tagSlug = slugify(tag);
+			const matchingEntries = sortEntries(
+				sectionEntries.filter(
+					(entry) => Array.isArray(entry.data.tags) && entry.data.tags.includes(tag)
+				)
+			);
+
+      // Tag .md file
+			const tagEntry = allEntries.find(
+				(entry) => entry.id === `${section}/tags/${tagSlug}`
+			);
+
+			return {
+				params: {section, tag: tagSlug},
+				props: {section, tag, entries: matchingEntries, tagEntry},
+			};
+		});
+	});
+}
+
+const {section, tag, entries, tagEntry} = Astro.props;
+
+const renderedTag = tagEntry ? await render(tagEntry) : null;
+const TagContent = renderedTag?.Content;
+const tagData = tagEntry?.data ?? {};
+const pageTitle = tagData.pageTitle ?? tagData.title ?? tag;
+---
+<FolderLayout
+  frontmatter={tagData}
+	pageTitle={pageTitle}
+	section={section}
+	entries={entries}
+>
+	{TagContent && <TagContent/>}
+</FolderLayout>

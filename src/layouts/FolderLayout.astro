@@ -1,0 +1,47 @@
+---
+import type {CollectionEntry} from "astro:content"
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+import "../styles/article.css";
+import "../styles/folder.css";
+
+// Default overrides
+interface Props {
+	frontmatter?: Record<string, any>;
+	pageTitle?: string;
+	section?: string;
+	entries?: CollectionEntry<"content">[];
+	categories?: string[];
+	tags?: string[];
+}
+const {frontmatter = {}} = Astro.props;
+
+const pageTitle = Astro.props.pageTitle ?? frontmatter.pageTitle ?? "Page";
+
+const entries = Astro.props.entries ?? [];
+const categories = Astro.props.categories ?? [];
+const tags = Astro.props.tags ?? [];
+---
+<BaseLayout {...Astro.props}>
+	<section slot="content">
+		<header>
+			<h1>{pageTitle}</h1>
+		</header>
+		<main>
+			<slot/>
+			<div class="content-list">
+				{
+					entries.map(entry => (
+						<a href={`/${entry.id}`}>
+							<article>
+								<h2>{entry.data.pageTitle}</h2>
+								<p>{entry.data.description}</p>
+							</article>
+						</a>
+					))
+				}
+			</div>
+		</main>
+	</section>
+</BaseLayout>

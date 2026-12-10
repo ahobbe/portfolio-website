@@ -1,5 +1,3 @@
-import { boolean } from "astro:schema";
-
 let isDarkMode = true;
 
 const darkModeToggle = document.getElementById("dark-mode-toggle");

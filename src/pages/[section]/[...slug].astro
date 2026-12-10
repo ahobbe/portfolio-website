@@ -1,0 +1,32 @@
+---
+import {getCollection, render} from "astro:content";
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+
+export async function getStaticPaths() {
+	const allEntries = await getCollection("content", ({data}) => !data.draft); // minus drafts
+
+	return allEntries.flatMap(entry => {
+    const [section, ...slugParts] = entry.id.split("/");
+
+    // Skip ungrouped (no folder)
+    if (!section || slugParts.length === 0) return [];
+
+    return [{
+      params: {
+        section,
+        slug: slugParts.join("/"),
+      },
+      props: {entry},
+    }];
+  });
+}
+
+const {entry} = Astro.props;
+const {data: frontmatter} = entry;
+
+// Create page
+const {Content} = await render(entry);
+---
+<ArticleLayout frontmatter={frontmatter} pageTitle={frontmatter.pageTitle}>
+	<Content/>
+</ArticleLayout>

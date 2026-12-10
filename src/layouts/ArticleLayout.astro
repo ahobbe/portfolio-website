@@ -5,11 +5,13 @@ import "../styles/article.css";
 
 // Default overrides
 const {frontmatter = {}} = Astro.props;
+
+const pageTitle = Astro.props.pageTitle ?? frontmatter.pageTitle ?? "Page"
 ---
 <BaseLayout {...Astro.props}>
 	<article slot="content">
 		<header>
-			<h1>{frontmatter.pageTitle}</h1>
+			<h1>{pageTitle}</h1>
 		</header>
 		<main>
 			<slot/>

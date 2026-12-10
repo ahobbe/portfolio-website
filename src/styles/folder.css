@@ -1,0 +1,13 @@
+.content-list a {
+  display: block;
+}
+
+.content-list a:hover,
+.content-list a:focus {
+  text-decoration: none;
+}
+
+.content-list a:hover article,
+.content-list a:focus article {
+  color: var(--text-hover-color);
+}
